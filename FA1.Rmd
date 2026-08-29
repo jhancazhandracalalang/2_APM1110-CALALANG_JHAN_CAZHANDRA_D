@@ -11,7 +11,7 @@ output: pdf_document
 
 **Section:** APM1110 - SECTION 2
 
-**GitHub Link:** TO BE ADDED
+**GitHub Link:** https://github.com/jhancazhandracalalang/2_APM1110-CALALANG_JHAN_CAZHANDRA_D/blob/main/FA1.Rmd
 
 # Item 1. Skewness
 
@@ -257,4 +257,4 @@ For the computing students, the stem-and-leaf displays provided a detailed repre
 
 # GitHub Repository
 
-**GitHub link:** TO BE ADDED
+**GitHub link:** https://github.com/jhancazhandracalalang/2_APM1110-CALALANG_JHAN_CAZHANDRA_D/blob/main/FA1.Rmd
