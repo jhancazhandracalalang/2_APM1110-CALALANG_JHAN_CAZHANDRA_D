@@ -1,0 +1,260 @@
+---
+title: "Probability & Probability Distributions"
+author: 
+date: 
+output: pdf_document
+---
+
+# Formative Assessment 1
+
+**Name:** CALALANG, JHAN CAZHANDRA D.
+
+**Section:** APM1110 - SECTION 2
+
+**GitHub Link:** https://github.com/jhancazhandracalalang/2_APM1110-CALALANG_JHAN_CAZHANDRA_D/blob/main/FA1.Rmd
+
+# Item 1. Skewness
+
+## Reading the Data
+
+```{r}
+results <- read.csv("results.csv")
+
+head(results)
+```
+
+## Pearson's Approximate Skewness
+
+The Pearson approximate formula for skewness is:
+
+\[
+Skewness = \frac{3(\text{mean} - \text{median})}{\text{standard deviation}}
+\]
+
+The following function calculates the Pearson approximate skewness coefficient.
+
+```{r}
+pearson_skewness <- function(x) {
+  
+  x <- x[!is.na(x)]
+  
+  3 * (mean(x) - median(x)) / sd(x)
+}
+```
+
+### ARCH1
+
+```{r}
+pearson_skewness(results$arch1)
+```
+
+### PROG1
+
+```{r}
+pearson_skewness(results$prog1)
+```
+
+### ARCH2
+
+```{r}
+pearson_skewness(results$arch2)
+```
+
+### PROG2
+
+```{r}
+pearson_skewness(results$prog2)
+```
+
+## Skewness Results
+
+```{r}
+skewness_results <- data.frame(
+  Subject = c("ARCH1", "PROG1", "ARCH2", "PROG2"),
+  
+  Skewness = c(
+    pearson_skewness(results$arch1),
+    pearson_skewness(results$prog1),
+    pearson_skewness(results$arch2),
+    pearson_skewness(results$prog2)
+  )
+)
+
+skewness_results$Skewness <- round(
+  skewness_results$Skewness, 3
+)
+
+skewness_results
+```
+
+## Interpretation
+
+The skewness coefficients show that ARCH1, PROG1, and PROG2 are negatively skewed, while ARCH2 is positively skewed. ARCH1 and PROG1 have the most noticeable negative skewness, indicating that their distributions have longer tails toward the lower scores. ARCH2 has a moderate positive skewness, indicating a longer tail toward the higher scores. PROG2 has a slight negative skewness.
+
+Overall, the four examination subjects have different degrees and directions of skewness. The results indicate that the distributions are not perfectly symmetrical.
+
+## Exact Skewness
+
+The exact/sample skewness coefficient is calculated using the following formula.
+
+```{r}
+exact_skewness <- function(x) {
+  
+  x <- x[!is.na(x)]
+  
+  n <- length(x)
+  s <- sd(x)
+  mean_x <- mean(x)
+  
+  n / ((n - 1) * (n - 2)) *
+    sum(((x - mean_x) / s)^3)
+}
+```
+
+### Exact Skewness Results
+
+```{r}
+exact_results <- data.frame(
+  Subject = c("ARCH1", "PROG1", "ARCH2", "PROG2"),
+  
+  Exact_Skewness = c(
+    exact_skewness(results$arch1),
+    exact_skewness(results$prog1),
+    exact_skewness(results$arch2),
+    exact_skewness(results$prog2)
+  )
+)
+
+exact_results$Exact_Skewness <- round(
+  exact_results$Exact_Skewness, 3
+)
+
+exact_results
+```
+
+## Comparison of Pearson's Approximation and Exact Skewness
+
+```{r}
+comparison <- data.frame(
+  Subject = c("ARCH1", "PROG1", "ARCH2", "PROG2"),
+  
+  Pearson_Approximation = c(
+    pearson_skewness(results$arch1),
+    pearson_skewness(results$prog1),
+    pearson_skewness(results$arch2),
+    pearson_skewness(results$prog2)
+  ),
+  
+  Exact_Skewness = c(
+    exact_skewness(results$arch1),
+    exact_skewness(results$prog1),
+    exact_skewness(results$arch2),
+    exact_skewness(results$prog2)
+  )
+)
+
+comparison$Absolute_Difference <- abs(
+  comparison$Pearson_Approximation -
+    comparison$Exact_Skewness
+)
+
+comparison$Pearson_Approximation <- round(
+  comparison$Pearson_Approximation, 3
+)
+
+comparison$Exact_Skewness <- round(
+  comparison$Exact_Skewness, 3
+)
+
+comparison$Absolute_Difference <- round(
+  comparison$Absolute_Difference, 3
+)
+
+comparison
+```
+
+## Is Pearson's Approximation Reasonable?
+
+Pearson's approximate formula gives the same general direction of skewness as the exact calculation for all four examination subjects. ARCH1, PROG1, and PROG2 have negative skewness, while ARCH2 has positive skewness.
+
+Although the numerical values from the two methods are not exactly the same, they provide a similar general interpretation of the distributions. Therefore, Pearson's formula can be considered a reasonable approximation when a quick estimate of skewness is needed. However, the exact formula is more appropriate when a precise skewness coefficient is required.
+
+# Item 2. Computing Students
+
+## 2.1 Examination Scores by Gender
+
+The examination scores of the 50 computing students from Exercise 1.1 are separated into female and male students.
+
+```{r}
+female <- c(
+  57, 59, 78, 79, 60, 65, 68, 71, 75, 48, 51,
+  55, 56, 41, 43, 44, 75, 78, 80, 81, 83, 83, 85
+)
+```
+
+```{r}
+male <- c(
+  48, 49, 49, 30, 30, 31, 32, 35, 37, 41, 46,
+  42, 51, 53, 56, 42, 44, 50, 51, 65, 67, 51,
+  56, 58, 64, 64, 75
+)
+```
+
+```{r}
+length(female)
+length(male)
+```
+
+## 2.2 Stem-and-Leaf Display
+
+### Female Students
+
+```{r}
+stem(female)
+```
+
+### Male Students
+
+```{r}
+stem(male)
+```
+
+### Discussion
+
+The stem-and-leaf display provides a detailed representation of the examination scores because it shows the individual values while also presenting the overall shape of the distribution. It makes it easier to identify the lowest and highest scores, clusters, gaps, and possible unusual observations.
+
+Compared with a traditional histogram, the stem-and-leaf display preserves the actual data values. A histogram groups observations into intervals, so the individual observations cannot be directly identified. Therefore, a stem-and-leaf display can be more informative for a relatively small data set such as the 50 students in this exercise.
+
+## 2.3 Box Plot
+
+A box plot was constructed to compare the examination scores of the female and male students.
+
+```{r}
+boxplot(
+  female,
+  male,
+  names = c("Female", "Male"),
+  main = "Java Programming Examination Results",
+  ylab = "Examination Score"
+)
+```
+
+### Findings
+
+The box plot shows that the female students generally obtained higher examination scores than the male students. The median score of the female students is higher than the median score of the male students, indicating that the typical female score is higher in this data set.
+
+The female scores are generally located in a higher range, while the male scores are more concentrated toward the lower range. The box plot also allows the spread and possible unusual observations of the two groups to be compared.
+
+Overall, based on this particular data set, the female students generally performed better than the male students in the Java programming examination.
+
+# Conclusion
+
+The analysis of the examination results showed that the four examination subjects had different degrees and directions of skewness. ARCH1, PROG1, and PROG2 were negatively skewed, while ARCH2 was positively skewed.
+
+Pearson's approximate skewness formula produced results that were generally consistent with the exact skewness calculation. This shows that the approximation can be useful for quickly determining the general direction and degree of skewness, although the exact formula provides a more precise value.
+
+For the computing students, the stem-and-leaf displays provided a detailed representation of the examination scores while preserving the individual observations. The box plot also made it possible to compare the distributions of the female and male students. Based on the box plot, the female students generally had higher examination scores than the male students in this data set.
+
+# GitHub Repository
+
+**GitHub link:** https://github.com/jhancazhandracalalang/2_APM1110-CALALANG_JHAN_CAZHANDRA_D/blob/main/FA1.Rmd
